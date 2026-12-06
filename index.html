@@ -202,7 +202,7 @@
       points.push({
         a: Math.random() * Math.PI * 2,
         r: treeR * t * shell,
-        y: -treeH * t + (Math.random() - 0.5) * treeH * 0.014,
+        y: -treeH + treeH * t + (Math.random() - 0.5) * treeH * 0.014,
         size: 0.85 + Math.random() * 1.35,
         color: pick(CFG.foliage),
         kind: 'leaf',
@@ -216,7 +216,7 @@
       points.push({
         a: Math.random() * Math.PI * 2 + tl * 5.5,
         r: treeR * tl * (0.93 + Math.random() * 0.07),
-        y: -treeH * tl,
+        y: -treeH + treeH * tl,
         size: 0.55 + Math.random() * 0.7,
         color: pick(CFG.lights),
         kind: 'light',
@@ -230,7 +230,7 @@
       points.push({
         a: Math.random() * Math.PI * 2,
         r: treeR * to * 0.97,
-        y: -treeH * to,
+        y: -treeH + treeH * to,
         size: 0.9 + Math.random() * 0.8,
         color: pick(CFG.ornaments),
         kind: 'orn',
