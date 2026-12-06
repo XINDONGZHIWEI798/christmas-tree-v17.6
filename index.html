@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+SC:wght@300;400;600&display=swap" />
 <style>
   :root{
-    --ink:#fff6e0;
-    --ink-soft:rgba(255,240,214,.62);
+    --ink:#fffaee;
+    --ink-soft:rgba(195,207,225,.82);
   }
   *{box-sizing:border-box;}
   html,body{height:100%;}
@@ -17,7 +17,7 @@
     margin:0;
     overflow:hidden;
     background:
-      radial-gradient(circle at 50% 32%, #0e2033 0%, #081120 42%, #05080f 72%, #020308 100%);
+      radial-gradient(circle at 50% 30%, #0c1c3c 0%, #07162f 40%, #061228 74%, #040d1f 100%);
     font-family:'Noto Serif SC', Georgia, serif;
     -webkit-tap-highlight-color:transparent;
   }
@@ -40,9 +40,9 @@
     font-size:11px;
     letter-spacing:.42em;
     text-transform:uppercase;
-    color:rgba(255,236,205,.42);
+    color:rgba(227,233,243,.62);
     padding:7px 16px;
-    border:1px solid rgba(255,224,170,.16);
+    border:1px solid rgba(151,177,215,.37);
     border-radius:999px;
     backdrop-filter:blur(6px);
     white-space:nowrap;
@@ -68,9 +68,9 @@
     letter-spacing:.14em;
     color:var(--ink);
     text-shadow:
-      0 0 18px rgba(255,214,140,.55),
-      0 0 60px rgba(255,168,64,.30),
-      0 0 120px rgba(255,150,40,.16);
+      0 0 15px rgba(149,171,208,.85),
+      0 0 46px rgba(122,162,222,.45),
+      0 1px 5px rgba(21,32,56,.9);
   }
   .overlay p{
     margin:clamp(8px,1.6vw,16px) 0 0;
@@ -89,10 +89,10 @@
     z-index:5;
     font-size:11px;
     letter-spacing:.08em;
-    color:rgba(255,236,205,.38);
+    color:rgba(195,207,225,.55);
     padding:6px 12px;
     border-radius:999px;
-    border:1px solid rgba(255,224,170,.12);
+    border:1px solid rgba(151,177,215,.28);
     animation:hintLife 9s ease forwards;
     pointer-events:none;
   }
@@ -145,9 +145,12 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var CFG = {
-    foliage: ['#1c6b46', '#2a8a58', '#41aa6b', '#12543b', '#5bc785', '#2f7d5a'],
-    lights:  ['#ffd166', '#fff3c4', '#ff6b6b', '#7ee8fa', '#ff9ff3', '#c8ff8a', '#ffb347'],
-    ornaments: ['#ff4d4d', '#ffd700', '#ffffff', '#ff7bd5']
+    // 银色冷杉：冰蓝 → 雪白的针叶
+    foliage: ['#edf7ff', '#b9d6f2', '#e0e5fb', '#a7b9db', '#fff8ed', '#c9e0eb', '#a0c1dc'],
+    // 灯串：暖金 + 冰白 + 冷蓝
+    lights:  ['#fff9cb', '#efcd83', '#f7e4b6', '#ffffff', '#d6e9fb', '#bcd8f2'],
+    // 挂饰：冰晶与金属金
+    ornaments: ['#ffffff', '#d6e9fb', '#efcd83', '#cfe4ff']
   };
 
   function pick(arr) { return arr[(Math.random() * arr.length) | 0]; }
@@ -306,9 +309,9 @@
   function drawGroundGlow(t) {
     var pulse = 0.86 + 0.14 * Math.sin(t * 1.1);
     var g = ctx.createRadialGradient(cx, baseY + treeH * 0.02, 0, cx, baseY + treeH * 0.02, treeR * 2.0);
-    g.addColorStop(0, 'rgba(255,176,84,' + (0.20 * pulse) + ')');
-    g.addColorStop(0.42, 'rgba(255,132,50,' + (0.075 * pulse) + ')');
-    g.addColorStop(1, 'rgba(255,110,40,0)');
+    g.addColorStop(0, 'rgba(186,214,246,' + (0.19 * pulse) + ')');
+    g.addColorStop(0.42, 'rgba(140,180,235,' + (0.065 * pulse) + ')');
+    g.addColorStop(1, 'rgba(110,150,220,0)');
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = 1;
     ctx.fillStyle = g;
@@ -358,8 +361,8 @@
         alpha = twn * (0.95 - depth * 0.5);
         k = 9.0;
       } else {
-        alpha = 0.85 - depth * 0.52;
-        k = 3.6;
+        alpha = 0.68 - depth * 0.36;
+        k = 3.4;
       }
 
       var size = p.size * scale * k;
@@ -394,7 +397,7 @@
     var pulse = 1 + 0.05 * Math.sin(t * 2.2);
     var R = Math.max(13, treeH * 0.052) * pulse;
 
-    var halo = sprite('#ffe6a8');
+    var halo = sprite('#dbe9ff');
     var g = R * 7;
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = 0.42 + 0.12 * Math.sin(t * 2.2);
@@ -424,11 +427,11 @@
     }
     ctx.closePath();
     var grad = ctx.createLinearGradient(0, -R, 0, R);
-    grad.addColorStop(0, '#fffef6');
-    grad.addColorStop(0.55, '#ffe9a8');
-    grad.addColorStop(1, '#ffb92e');
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.55, '#eaf4ff');
+    grad.addColorStop(1, '#c3d9f2');
     ctx.fillStyle = grad;
-    ctx.shadowColor = 'rgba(255,208,110,0.9)';
+    ctx.shadowColor = 'rgba(196,219,250,0.9)';
     ctx.shadowBlur = R * 1.4;
     ctx.fill();
     ctx.restore();
@@ -467,14 +470,14 @@
     for (var i = 0; i < n; i++) {
       var ang = (i / n) * Math.PI * 2 + Math.random() * 0.25;
       var speed = 60 + Math.random() * 210;
-      var palette = ['#ffd166', '#ff6b6b', '#8be9fd', '#ff9ff3', '#ffffff', '#c8ff8a'];
+      var palette = ['#fff9cb', '#efcd83', '#ffffff', '#d6e9fb', '#bcd8f2', '#fff'];
       sparks.push({
         x: x, y: y,
         vx: Math.cos(ang) * speed,
         vy: Math.sin(ang) * speed,
         life: 0,
         max: 1.0 + Math.random() * 1.1,
-        c: Math.random() < 0.75 ? pick(palette) : ('hsl(' + ((hueBase + Math.random() * 60) | 0) + ',100%,70%)'),
+        c: Math.random() < 0.82 ? pick(palette) : pick(['#f2f8ff', '#efcd83']),
         s: 1.6 + Math.random() * 2.4
       });
     }
@@ -498,7 +501,7 @@
     for (var i = 0; i < sparks.length; i++) {
       var p = sparks[i];
       var k = 1 - p.life / p.max;
-      var sp = sprite(p.c.charAt(0) === '#' ? p.c : '#ffd166');
+      var sp = sprite(p.c);
       var rad = p.s * (2.8 + (1 - k) * 1.4) * 2.2;
       ctx.globalAlpha = clamp(k * 0.95, 0, 1);
       ctx.drawImage(sp, p.x - rad, p.y - rad, rad * 2, rad * 2);
