@@ -135,7 +135,6 @@
 
   /* ---------- 状态 ---------- */
   var points = [];        // 树上的粒点
-  var branches = [];      // 枝干（折线）
   var skyStars = [];      // 背景星空
   var snowFar = [];
   var snowNear = [];
@@ -241,45 +240,6 @@
         ph: Math.random() * Math.PI * 2
       });
     }
-
-    buildBranches();
-  }
-
-  // 枝干：主干 + 逐层放射的枝条，枝梢略微下垂
-  function buildBranches() {
-    branches = [];
-
-    // 主干
-    branches.push({
-      pts: [
-        { r: 0, a: 0, y: 0 },
-        { r: 0, a: 0, y: -treeH * 0.3 },
-        { r: 0, a: 0, y: -treeH * 0.6 }
-      ],
-      w: 3.2,
-      trunk: true
-    });
-
-    var levels = 13;
-    for (var l = 0; l < levels; l++) {
-      var t = 0.07 + (l / (levels - 1)) * 0.9;
-      var count = 5 + Math.round(t * 7);
-      for (var b = 0; b < count; b++) {
-        var a0 = Math.random() * Math.PI * 2 + l * 0.6;
-        var len = treeR * t * (0.78 + Math.random() * 0.24);
-        var pts = [];
-        var segs = 4;
-        for (var s = 0; s <= segs; s++) {
-          var f = s / segs;
-          pts.push({
-            r: len * f,
-            a: a0 + (Math.random() - 0.5) * 0.11,
-            y: -treeH + treeH * t + f * f * treeH * 0.038 * (0.6 + Math.random() * 0.8)
-          });
-        }
-        branches.push({ pts: pts, w: 0.9 + Math.random() * 1.0, trunk: false });
-      }
-    }
   }
 
   function buildSky() {
@@ -369,59 +329,6 @@
       var rad = s.r * 4.2;
       ctx.globalAlpha = clamp(a, 0, 0.9);
       ctx.drawImage(sp, s.x - rad, s.y - rad, rad * 2, rad * 2);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  /* ---------- 绘制：枝干 ---------- */
-  // 按 z 分成“树后”与“树前”两批，夹住针叶绘制，形成穿插感
-  function projectBranches() {
-    var cosT = Math.cos(rot), sinT = Math.sin(rot);
-    var lift = py * treeH * 0.028;
-    var wScale = treeH / 430;
-    var back = [], front = [];
-
-    for (var i = 0; i < branches.length; i++) {
-      var b = branches[i];
-      var path = [];
-      var zsum = 0;
-      for (var j = 0; j < b.pts.length; j++) {
-        var p = b.pts[j];
-        var ca = Math.cos(p.a), sa = Math.sin(p.a);
-        var x = p.r * (ca * cosT - sa * sinT);
-        var z = p.r * (sa * cosT + ca * sinT);
-        var scale = fov / (fov + z);
-        path.push(cx + x * scale, baseY + lift + p.y * scale);
-        zsum += z;
-      }
-      var zAvg = zsum / b.pts.length;
-      var depth = (zAvg + treeR) / (2 * treeR);
-      var item = { path: path, w: b.w * wScale, depth: depth, trunk: b.trunk };
-      if (zAvg > 0) back.push(item); else front.push(item);
-    }
-    return { back: back, front: front };
-  }
-
-  function drawBranches(list, sideAlpha) {
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    for (var i = 0; i < list.length; i++) {
-      var it = list[i];
-      var a;
-      if (it.trunk) {
-        a = 0.22 * sideAlpha;
-        ctx.strokeStyle = 'rgba(226,240,255,' + a.toFixed(3) + ')';
-      } else {
-        a = Math.max(0, 0.31 - it.depth * 0.15) * sideAlpha;
-        ctx.strokeStyle = 'rgba(210,232,255,' + a.toFixed(3) + ')';
-      }
-      ctx.lineWidth = it.w;
-      var p = it.path;
-      ctx.beginPath();
-      ctx.moveTo(p[0], p[1]);
-      for (var j = 2; j < p.length; j += 2) ctx.lineTo(p[j], p[j + 1]);
-      ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }
@@ -624,10 +531,7 @@
     updateSnow(snowFar, dt * 0.7, t);
     drawSnow(snowFar, 0.55);
 
-    var bset = projectBranches();
-    drawBranches(bset.back, 0.95);
     drawTree(t);
-    drawBranches(bset.front, 1);
     drawStar(t);
 
     updateSnow(snowNear, dt, t);
